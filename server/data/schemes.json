@@ -1,0 +1,383 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "PM-KISAN Samman Nidhi",
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "level": "Central",
+    "states": ["ALL"],
+    "beneficiaries": ["farmer"],
+    "benefits": "₹6,000 per year in three ₹2,000 installments to eligible landholding farmer families.",
+    "requiredDocuments": [
+      "Land ownership record (Patta / Chitta / RoR)",
+      "Identity proof",
+      "Active bank account details for DBT"
+    ],
+    "applicationSteps": [
+      "Visit the official PM-KISAN portal or your nearest Common Service Centre (CSC / e-Sevai).",
+      "Select 'New Farmer Registration' and verify your state and land records.",
+      "Submit your landholding details and track status using your registration ID."
+    ],
+    "officialUrl": "https://pmkisan.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "occupation",
+        "op": "eq",
+        "value": "farmer",
+        "mandatory": true,
+        "label": "Must be a farmer"
+      },
+      {
+        "field": "landOwnership",
+        "op": "eq",
+        "value": "owned",
+        "mandatory": true,
+        "label": "Must own cultivable agricultural land"
+      }
+    ]
+  },
+  {
+    "id": "tn-uzhavar-padhukappu",
+    "name": "Tamil Nadu Uzhavar Padhukappu Thittam",
+    "department": "Revenue and Disaster Management Department, Tamil Nadu",
+    "level": "State",
+    "states": ["Tamil Nadu"],
+    "beneficiaries": ["farmer", "worker"],
+    "benefits": "Social security coverage including accident relief, natural death assistance, and educational support for children of small and marginal farmers.",
+    "requiredDocuments": [
+      "Small/Marginal Farmer Identity Card or Patta/Chitta",
+      "Family Ration Card",
+      "Age and identity proof"
+    ],
+    "applicationSteps": [
+      "Visit your local Village Administrative Officer (VAO) or nearest Tamil Nadu e-Sevai centre.",
+      "Submit the Uzhavar Padhukappu Thittam enrollment form with landholding and family details.",
+      "Collect your Farmer Security Card / acknowledgment receipt after verification."
+    ],
+    "officialUrl": "https://www.tn.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "occupation",
+        "op": "in",
+        "value": ["farmer", "worker"],
+        "mandatory": true,
+        "label": "Must be a farmer or agricultural worker"
+      },
+      {
+        "field": "landAcres",
+        "op": "lte",
+        "value": 5,
+        "mandatory": true,
+        "label": "Landholding must be 5 acres or less (small/marginal farmer)"
+      },
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 200000,
+        "mandatory": true,
+        "label": "Annual household income must be ₹2,00,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "pm-fasal-bima",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "level": "Central",
+    "states": ["ALL"],
+    "beneficiaries": ["farmer"],
+    "benefits": "Subsidized crop insurance protecting farmers against yield loss due to non-preventable natural risks, pests, and post-harvest losses.",
+    "requiredDocuments": [
+      "Land ownership or tenant lease agreement",
+      "Sowing certificate from VAO / Patwari",
+      "Identity proof"
+    ],
+    "applicationSteps": [
+      "Visit the PMFBY portal, your bank branch, or a nearby CSC before the seasonal cut-off date.",
+      "Enter crop type, insured area in acres, and land or lease details.",
+      "Pay the subsidized farmer premium share and save the policy receipt."
+    ],
+    "officialUrl": "https://pmfby.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "occupation",
+        "op": "eq",
+        "value": "farmer",
+        "mandatory": true,
+        "label": "Must be a farmer"
+      },
+      {
+        "field": "landOwnership",
+        "op": "in",
+        "value": ["owned", "leased"],
+        "mandatory": true,
+        "label": "Must cultivate owned or leased agricultural land"
+      }
+    ]
+  },
+  {
+    "id": "nsp-post-matric",
+    "name": "National Scholarship Portal (NSP) Post-Matric Scholarship",
+    "department": "Ministry of Education / Social Justice & Empowerment",
+    "level": "Central",
+    "states": ["ALL"],
+    "beneficiaries": ["student"],
+    "benefits": "Annual tuition fee reimbursement and maintenance allowance for eligible post-matric and college students from low-income families.",
+    "requiredDocuments": [
+      "Institution bonafide / enrollment certificate",
+      "Previous academic year mark sheet",
+      "Family income certificate",
+      "Identity proof"
+    ],
+    "applicationSteps": [
+      "Register on the National Scholarship Portal (NSP) as a new student applicant.",
+      "Complete the Post-Matric Scholarship form and upload income and academic documents.",
+      "Submit for institute-level verification before the state deadline."
+    ],
+    "officialUrl": "https://scholarships.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "isStudent",
+        "op": "boolean",
+        "value": true,
+        "mandatory": true,
+        "label": "Must be currently enrolled as a student"
+      },
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 250000,
+        "mandatory": true,
+        "label": "Annual family income must be ₹2,50,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "kerala-egrantz",
+    "name": "Kerala e-Grantz Post-Matric Scholarship",
+    "department": "Scheduled Castes / Backward Classes Development Department, Kerala",
+    "level": "State",
+    "states": ["Kerala"],
+    "beneficiaries": ["student"],
+    "benefits": "Tuition fee waiver, exam fee support, and monthly stipend for eligible students studying in recognized institutions in Kerala.",
+    "requiredDocuments": [
+      "College admission / bonafide certificate",
+      "Income certificate from Village Office",
+      "Nativity / Kerala domicile proof"
+    ],
+    "applicationSteps": [
+      "Visit the official Kerala e-Grantz portal and register with your admission details.",
+      "Select the applicable Post-Matric scholarship category and upload income proof.",
+      "Submit the application for verification by your college principal."
+    ],
+    "officialUrl": "https://egrantz.kerala.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "isStudent",
+        "op": "boolean",
+        "value": true,
+        "mandatory": true,
+        "label": "Must be a student"
+      },
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 100000,
+        "mandatory": true,
+        "label": "Annual family income must be ₹1,00,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "kerala-vidyasamunnathi",
+    "name": "Kerala Vidyasamunnathi Scholarship (Demo)",
+    "department": "Kerala State Welfare Corporation for Forward Communities",
+    "level": "State",
+    "states": ["Kerala"],
+    "beneficiaries": ["student"],
+    "benefits": "Merit-cum-means financial assistance for higher secondary, undergraduate, and professional course students in Kerala.",
+    "requiredDocuments": [
+      "Current course enrollment proof",
+      "Annual family income certificate",
+      "Previous qualifying exam mark list"
+    ],
+    "applicationSteps": [
+      "Check annual notification on the Kerala scholarship portal.",
+      "Fill in student academic and family income details online.",
+      "Submit printed acknowledgment to the institution nodal officer if required."
+    ],
+    "officialUrl": "https://egrantz.kerala.gov.in/",
+    "dataStatus": "demo",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "isStudent",
+        "op": "boolean",
+        "value": true,
+        "mandatory": true,
+        "label": "Must be a student"
+      },
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 17,
+        "mandatory": false,
+        "label": "Typically for higher secondary / college age (17+)"
+      },
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 200000,
+        "mandatory": true,
+        "label": "Annual family income must be ₹2,00,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "ignoaps-pension",
+    "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+    "department": "Ministry of Rural Development (NSAP)",
+    "level": "Central",
+    "states": ["ALL"],
+    "beneficiaries": ["senior"],
+    "benefits": "Monthly central old-age pension (supplemented by state top-up) for senior citizens aged 60 and above from low-income households.",
+    "requiredDocuments": [
+      "Age proof (Birth certificate / Voter ID / School record)",
+      "BPL or household income certificate",
+      "Identity and address proof"
+    ],
+    "applicationSteps": [
+      "Obtain an application form from your Gram Panchayat, Municipal Office, or Ward Secretariat.",
+      "Attach age proof and household income/BPL proof.",
+      "Submit to the local Social Welfare Officer for field verification and sanction."
+    ],
+    "officialUrl": "https://nsap.nic.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 60,
+        "mandatory": true,
+        "label": "Must be 60 years of age or older"
+      },
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 150000,
+        "mandatory": true,
+        "label": "Annual household income must be ₹1,50,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "ap-ntr-bharosa",
+    "name": "Andhra Pradesh NTR Bharosa Social Security Pension",
+    "department": "Society for Elimination of Rural Poverty (SERP), Andhra Pradesh",
+    "level": "State",
+    "states": ["Andhra Pradesh"],
+    "beneficiaries": ["senior"],
+    "benefits": "Monthly social security pension for eligible senior citizens aged 60+ in Andhra Pradesh to support daily living expenses.",
+    "requiredDocuments": [
+      "Age proof showing 60+ years",
+      "Andhra Pradesh Rice Card / Income proof",
+      "Identity and residence proof"
+    ],
+    "applicationSteps": [
+      "Visit your nearest Grama / Ward Sachivalayam in Andhra Pradesh.",
+      "Request enrollment under NTR Bharosa Old Age Pension with age and household income proof.",
+      "Track verification status through the Village/Ward Volunteer or Sachivalayam counter."
+    ],
+    "officialUrl": "https://sspensions.ap.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "age",
+        "op": "gte",
+        "value": 60,
+        "mandatory": true,
+        "label": "Must be 60 years of age or older"
+      },
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 120000,
+        "mandatory": true,
+        "label": "Annual household income must be ₹1,20,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "ab-pmjay",
+    "name": "Ayushman Bharat – PM-JAY Health Assurance",
+    "department": "National Health Authority, Ministry of Health & Family Welfare",
+    "level": "Central",
+    "states": ["ALL"],
+    "beneficiaries": ["farmer", "student", "senior", "worker", "other"],
+    "benefits": "Cashless secondary and tertiary hospitalization coverage up to ₹5,00,000 per family per year at empanelled public and private hospitals.",
+    "requiredDocuments": [
+      "Family Ration Card / SECC eligibility record",
+      "Income or category proof",
+      "Government-issued identity proof"
+    ],
+    "applicationSteps": [
+      "Check family eligibility on the official PM-JAY beneficiary portal or Ayushman app.",
+      "Visit an empanelled hospital Ayushman Mitra desk or nearest CSC with family ID.",
+      "Complete e-KYC verification to generate your Ayushman Card."
+    ],
+    "officialUrl": "https://pmjay.gov.in/",
+    "dataStatus": "verified",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 250000,
+        "mandatory": true,
+        "label": "Annual household income must be ₹2,50,000 or below"
+      }
+    ]
+  },
+  {
+    "id": "nfsa-ration-support",
+    "name": "NFSA / Antyodaya Subsidised Food Security (Demo)",
+    "department": "Department of Food & Public Distribution",
+    "level": "Central",
+    "states": ["ALL"],
+    "beneficiaries": ["farmer", "worker", "senior", "other"],
+    "benefits": "Subsidised monthly food grains (rice, wheat, and coarse grains) through Fair Price Shops for eligible low-income households.",
+    "requiredDocuments": [
+      "Household income certificate",
+      "Address / residence proof",
+      "Passport-size photo of head of household"
+    ],
+    "applicationSteps": [
+      "Apply for a Priority Household / Antyodaya ration card via your State Food & Civil Supplies portal or CSC.",
+      "Submit household income and address verification documents.",
+      "Collect your digital or physical ration card once approved by the Taluk Supply Office."
+    ],
+    "officialUrl": "https://nfsa.gov.in/",
+    "dataStatus": "demo",
+    "lastVerifiedDate": "2026-11-30",
+    "rules": [
+      {
+        "field": "annualIncome",
+        "op": "lte",
+        "value": 150000,
+        "mandatory": true,
+        "label": "Annual household income must be ₹1,50,000 or below"
+      }
+    ]
+  }
+]
