@@ -6,7 +6,7 @@ A mobile-first, voice-first web application that helps citizens discover Indian 
 
 ```bash
 git clone <REPO_URL>
-cd scheme-companion
+cd GSEC
 docker compose up --build
 ```
 

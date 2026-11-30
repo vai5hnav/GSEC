@@ -1,3 +1,5 @@
+name: gsec
+
 services:
   app:
     build:
